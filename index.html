@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Latihan SAS PJOK Kelas XI BRP</title>
+
+<style>
+:root{--bg:#071426;--panel:#0d2039;--panel2:#102b4b;--ink:#eef7ff;--muted:#9bb7d4;--cyan:#42e8ff;--blue:#398bff;--line:rgba(122,205,255,.22);--good:#55f2ad;--bad:#ff6b91}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 15% 0%,#123d70 0,transparent 38%),radial-gradient(ellipse at 90% 20%,#073d59 0,transparent 34%),linear-gradient(145deg,#050d1b,#081a31 55%,#071426);font-family:Inter,Arial,sans-serif;color:var(--ink);line-height:1.55;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;z-index:-1;border:1px solid rgba(66,232,255,.15);border-radius:50%;width:440px;height:440px;pointer-events:none;animation:float 13s ease-in-out infinite}
+body:before{top:8%;right:-230px;box-shadow:0 0 90px rgba(57,139,255,.13),inset 0 0 60px rgba(66,232,255,.06)}
+body:after{bottom:-300px;left:-200px;width:550px;height:550px;animation-delay:-6s}
+@keyframes float{0%,100%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(-22px,25px,0) rotate(8deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 10px rgba(66,232,255,.18),0 0 25px rgba(57,139,255,.08)}50%{box-shadow:0 0 20px rgba(66,232,255,.38),0 0 45px rgba(57,139,255,.18)}}
+@keyframes shimmer{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+@keyframes ripple{to{transform:scale(4);opacity:0}}
+@keyframes pop{0%{transform:scale(.96);opacity:.7}70%{transform:scale(1.025)}100%{transform:scale(1)}}
+header{position:relative;overflow:hidden;background:linear-gradient(115deg,rgba(10,42,83,.97),rgba(13,87,143,.88),rgba(13,34,68,.96));border-bottom:1px solid rgba(66,232,255,.35);padding:36px 18px 32px}
+header:before{content:"";position:absolute;inset:-80% -20%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.08) 50%,transparent 58%);background-size:200% 100%;animation:shimmer 8s linear infinite;pointer-events:none}
+header .wrap{position:relative}
+.wrap{max-width:920px;margin:auto;padding:0 16px}
+h1{font-size:clamp(27px,6vw,42px);line-height:1.12;letter-spacing:-1px;margin:12px 0 8px;text-shadow:0 0 22px rgba(66,232,255,.35)}
+header p{margin:0;color:#d7f5ff}
+main{padding:24px 0 55px}
+.card{position:relative;background:linear-gradient(145deg,rgba(15,39,67,.94),rgba(8,25,46,.96));border:1px solid var(--line);border-radius:18px;padding:20px;margin:0 0 17px;box-shadow:0 12px 35px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.04);backdrop-filter:blur(12px);animation:rise .55s both}
+.card:focus-within{border-color:rgba(66,232,255,.55);box-shadow:0 0 0 1px rgba(66,232,255,.12),0 12px 38px rgba(0,0,0,.25)}
+input,button,textarea{font:inherit}
+input[type=text],input[type=password],textarea{width:100%;padding:13px 14px;border:1px solid rgba(130,190,230,.3);background:#07182b;color:var(--ink);border-radius:11px;margin:7px 0 13px;outline:none;transition:.25s}
+input:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(66,232,255,.12),0 0 18px rgba(66,232,255,.12)}
+button{position:relative;overflow:hidden;border:1px solid rgba(137,238,255,.38);border-radius:11px;padding:12px 17px;background:linear-gradient(110deg,#0878d8,#19b9e8,#287cff);background-size:180% 100%;color:white;font-weight:800;letter-spacing:.2px;cursor:pointer;transition:transform .18s,filter .2s,box-shadow .2s;box-shadow:0 5px 18px rgba(15,137,220,.24)}
+button:hover{filter:brightness(1.13);transform:translateY(-2px);box-shadow:0 8px 25px rgba(28,181,255,.3)}
+button:active{transform:scale(.96);filter:brightness(1.25)}
+button.secondary{background:linear-gradient(110deg,#183957,#234e70);color:#e7f7ff}
+button:disabled{opacity:.5;cursor:not-allowed}
+button .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);transform:scale(0);animation:ripple .55s linear;pointer-events:none}
+.hidden{display:none!important}
+.muted{color:var(--muted);font-size:14px}
+.q{padding:17px 0;border-bottom:1px solid var(--line);animation:rise .4s both}
+.q:last-child{border:0}
+.q strong{display:block;margin-bottom:11px;color:#f1f9ff}
+.opt{display:block;padding:10px 12px;border:1px solid rgba(130,190,230,.2);background:rgba(5,20,38,.48);border-radius:11px;margin:8px 0;cursor:pointer;transition:all .2s}
+.opt:hover{border-color:rgba(66,232,255,.65);background:rgba(15,87,130,.25);transform:translateX(3px)}
+.opt:has(input:checked){border-color:var(--cyan);background:rgba(16,130,178,.2);box-shadow:0 0 0 1px rgba(66,232,255,.16),0 0 18px rgba(66,232,255,.08);animation:pop .22s}
+.opt input{accent-color:#42e8ff;margin-right:8px}
+.tag{display:inline-block;background:rgba(66,232,255,.12);border:1px solid rgba(66,232,255,.32);color:#8df2ff;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:800;letter-spacing:.5px;box-shadow:0 0 18px rgba(66,232,255,.08)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
+#progress{white-space:nowrap}
+#result{font-size:18px;font-weight:bold;color:var(--good);margin-top:15px}
+.answer{background:rgba(4,18,34,.75);border:1px solid rgba(66,232,255,.16);border-left:4px solid var(--cyan);padding:11px 13px;margin-top:9px;border-radius:8px;color:#dceeff;animation:rise .35s both}
+footer{text-align:center;color:#7899b9;font-size:12px;padding:20px}
+h2,h3{color:#e9f8ff}
+label{color:#d9edff}
+@media(max-width:560px){header{padding:28px 14px}.card{padding:16px;border-radius:15px}.row{align-items:flex-start}.row>*{flex-basis:100%}button{max-width:100%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><span class="tag">SAS 2026/2027 • Semester 1</span><h1>Latihan PJOK Kelas XI BRP</h1><p>35 pilihan ganda • 5 soal uraian • Waktu latihan 90 menit</p></div></header>
+<main class="wrap">
+<section id="login" class="card">
+<h2>Login Peserta</h2><p class="muted">Masukkan password yang diberikan untuk mulai latihan.</p>
+<label for="pw">Password</label><input id="pw" type="password" placeholder="Masukkan password" autocomplete="off">
+<button onclick="login()">Masuk</button><p id="loginMsg" class="muted"></p>
+</section>
+<section id="admin" class="card hidden">
+<div class="row"><div><h2>Panel Admin</h2><p class="muted">Login sebagai Fikri.</p></div><button class="secondary" onclick="logout()">Keluar</button></div>
+<h3>Tambah password peserta</h3><input id="newpw" type="text" placeholder="Password baru">
+<button onclick="addPassword()">Tambah password</button><p id="adminMsg" class="muted"></p>
+<p class="muted">Daftar password aktif: <span id="pwList"></span></p>
+</section>
+<section id="quiz" class="hidden">
+<div class="card"><div class="row"><div><h2>Soal Pilihan Ganda</h2><p class="muted">Pilih satu jawaban paling tepat untuk setiap soal.</p></div><span id="progress" class="tag">0/35 terjawab</span></div></div>
+<div id="questions" class="card"></div>
+<div class="card"><h2>Soal Uraian / Esai</h2><p class="muted">Jawab dengan kalimat sendiri. Contoh pokok jawaban dapat dilihat setelah dikumpulkan.</p><div id="essays"></div></div>
+<div class="card"><button onclick="submitQuiz()">Kumpulkan latihan</button> <button class="secondary" onclick="resetQuiz()">Ulangi</button><div id="result"></div><div id="review"></div></div>
+</section>
+</main><footer>Latihan mandiri PJOK • Kelas XI BRP</footer>
+<script>
+const defaultPasswords=["Fikri","Rakha","Fadly","Arka","Fani","Adit","Haura","Febby","Ridho","Eka","Salman"];
+const questions=[
+["Istilah permainan sepak bola dalam bahasa Inggris adalah ....",["Football","Basketball","Volleyball","Badminton","Baseball"],1],
+["Berikut yang bukan merupakan teknik dasar sepak bola adalah ....",["Menendang bola","Menggiring bola","Mengontrol bola","Menyundul bola","Melakukan servis"],1],
+["Faktor utama yang mendukung keberhasilan gerakan menendang dan menahan bola adalah ....",["Koordinasi gerak kaki dan pandangan","Kecepatan berlari saja","Kekuatan lengan","Tinggi badan","Lompatan"],0],
+["Teknik intercept dan sliding tackle dalam sepak bola termasuk teknik ....",["Menyerang","Mengoper","Bertahan","Servis","Menembak"],2],
+["Hakikat/tujuan permainan sepak bola adalah ....",["Memasukkan bola ke gawang lawan dan mencegah kebobolan","Memegang bola selama mungkin","Menjatuhkan lawan","Menghindari kerja sama","Melempar bola ke ring"],0],
+["Operan bola basket yang dilakukan dari atas kepala disebut ....",["Bounce pass","Chest pass","Overhead pass","Baseball pass","Underhand pass"],2],
+["Teknik memasukkan bola ke ring dengan melangkah dan melompat mendekati ring disebut ....",["Lay-up shoot","Jump ball","Pivot","Dribbling","Rebound"],0],
+["Ukuran standar lapangan bola basket menurut FIBA adalah ....",["26 × 14 meter","28 × 15 meter","30 × 16 meter","25 × 12 meter","ukuran bebas"],1],
+["Tokoh pencipta permainan bola voli adalah ....",["James Naismith","William G. Morgan","Thomas Cup","Pierre de Coubertin","Michael Jordan"],1],
+["Fungsi utama servis dalam permainan bola voli modern adalah ....",["Memulai permainan sekaligus dapat menjadi serangan awal","Menghentikan pertandingan","Mengganti pemain","Mengakhiri set secara otomatis","Mengukur tinggi net"],2],
+["Tinggi net bola voli standar untuk putra dan putri adalah ....",["2,43 m dan 2,24 m","2,24 m dan 2,43 m","2,50 m dan 2,30 m","2,40 m dan 2,20 m","2,30 m dan 2,10 m"],0],
+["Skor rally point untuk memenangkan satu gim bulu tangkis normal adalah ....",["21 poin","15 poin","25 poin","30 poin","11 poin"],0],
+["Cara memegang raket forehand dan backhand merupakan bagian dari teknik dasar ....",["Footwork","Servis","Smash","Lob","Pegangan (grip)"],4],
+["Pukulan bulu tangkis yang mendatar dan cepat ke arah samping lawan disebut ....",["Drive","Lob","Dropshot","Netting","Clear"],0],
+["Aktivitas olahraga yang sesuai untuk membantu menjaga kesehatan fisik dan mencegah penyakit adalah ....",["Olahraga teratur seperti jalan cepat atau bersepeda","Duduk sepanjang hari","Begadang","Menghindari aktivitas fisik","Tidak melakukan pemanasan"],0],
+["Kemampuan mengerahkan tenaga maksimal dalam waktu singkat, perpaduan kekuatan dan kecepatan, disebut ....",["Power (daya ledak)","Kelenturan","Keseimbangan","Daya tahan","Koordinasi"],0],
+["Shuttle run, lari zig-zag, dan squat thrust terutama melatih ....",["Kelenturan","Keseimbangan","Daya tahan","Kelincahan","Ketepatan"],3],
+["Cabang olahraga tertua yang gerak dasarnya meliputi jalan, lari, lempar, dan lompat adalah ....",["Atletik","Renang","Senam","Bola voli","Bulu tangkis"],0],
+["Lari 100 m, 200 m, dan 400 m termasuk nomor ....",["Jarak jauh","Jalan cepat","Estafet","Jarak menengah","Jarak pendek/sprint"],4],
+["Berikut yang bukan gaya dalam perlombaan renang adalah ....",["Gaya lumba-lumba","Gaya bebas","Gaya dada","Gaya punggung","Gaya kupu-kupu"],0],
+["Gaya renang yang dikenal dengan gerakan lengan dan kaki bergantian serta posisi tubuh telungkup adalah ....",["Gaya punggung","Gaya dada","Gaya kupu-kupu","Gaya bebas","Gaya samping"],3],
+["Posisi telungkup dengan gerakan kaki dan tangan menyerupai katak adalah gaya ....",["Bebas","Punggung","Dada","Kupu-kupu","Samping"],2],
+["Berikut yang bukan termasuk komponen kebugaran jasmani berkaitan dengan kesehatan adalah ....",["Kelincahan","Daya tahan kardiorespirasi","Kekuatan otot","Daya tahan otot","Kelenturan"],0],
+["Teknik jalan cepat terdiri atas .... fase utama",["Dua","Tiga","Empat","Lima","Enam"],3],
+["Ukuran standar lintasan awalan lompat jauh adalah ....",["Panjang minimal 20 m dan lebar 1,22 m","Panjang 5 m dan lebar 2 m","Panjang 10 m dan lebar 3 m","Panjang 40 m dan lebar 5 m","Panjang 15 m dan lebar 2,5 m"],1],
+["Organ vital utama yang kesehatannya didukung oleh aktivitas renang adalah ....",["Jantung dan paru-paru","Lambung dan usus","Kulit dan rambut","Telinga dan mata","Gigi dan kuku"],0],
+["Berikut yang bukan unsur utama senam irama adalah ....",["Kelentukan","Kontinuitas gerakan","Ketepatan irama","Kekuatan maksimal saja","Keluwesan"],3],
+["Jika gerakan senam irama tidak sesuai ketukan musik, akibatnya adalah ....",["Gerakan menjadi tidak selaras dengan iringan","Gerakan otomatis lebih kuat","Musik berhenti","Nilai selalu bertambah","Gerakan menjadi lebih cepat"],1],
+["Urutan umum gerakan guling depan yang benar adalah ....",["Berdiri, melompat tinggi, lalu berguling ke samping","Jongkok, kedua tangan di matras, dagu ke dada, dorong badan berguling, kembali jongkok/berdiri","Duduk, telentang, lalu berdiri tanpa berguling","Berlari lalu melompat ke belakang","Berdiri lalu menjatuhkan kepala"],1],
+["Fungsi menekuk kedua lutut saat mendarat pada loncat kangkang adalah ....",["Membuat tubuh kaku","Menambah tinggi peti","Mengurangi benturan dan menjaga keseimbangan","Mempercepat gerakan tangan","Menghentikan napas"],1],
+["Posisi kedua kaki saat fase melayang di atas peti pada loncat kangkang adalah ....",["Dirapatkan dan lurus ke bawah","Dibuka ke samping/kangkang melewati peti","Ditekuk rapat ke dada","Disilangkan","Menggantung ke belakang"],1],
+["Gerakan berguling ke depan dengan badan membulat dan tumpuan tengkuk disebut ....",["Kayang","Guling depan","Meroda","Sikap lilin","Guling belakang"],1],
+["Bagian tubuh yang pertama kali menjadi tumpuan saat melakukan guling depan dengan benar adalah ....",["Kepala bagian atas","Dahi","Leher bagian depan","Tengkuk/pundak dengan dagu menempel ke dada","Pinggang"],3],
+["Sikap badan yang tepat agar putaran guling depan lancar adalah ....",["Badan ditegangkan dan kepala mendongak","Kaki dibuka selebar mungkin","Badan dibulatkan dan dagu dirapatkan ke dada","Kedua tangan dilepas dari matras","Punggung diluruskan kaku"],2],
+["Kesalahan umum saat melakukan guling belakang adalah ....",["Dagu dirapatkan ke dada","Kedua tangan siap di samping telinga","Tangan tidak menumpu dengan kuat sehingga tubuh sulit terdorong","Badan dibulatkan","Berguling di atas matras"],2]
+];
+const essays=[
+["Sebutkan pembagian nomor-nomor cabang olahraga atletik beserta contohnya!","Nomor jalan (jalan cepat); nomor lari (jarak pendek, menengah, jauh, estafet, gawang); nomor lompat (jauh, jangkit, tinggi, tinggi galah); nomor lempar (lembing, cakram, tolak peluru, lontar martil)."],
+["Jelaskan pengertian dan perbedaan senam lantai dengan senam irama!","Senam lantai dilakukan di atas matras dengan mengandalkan kekuatan, kelenturan, dan keseimbangan tanpa iringan musik. Senam irama adalah rangkaian gerak yang mengikuti irama musik, ketukan, atau hitungan."],
+["Sebutkan teknik-teknik dasar dalam sepak bola, bola basket, dan bola voli!","Sepak bola: menendang, menghentikan/mengontrol, menggiring, menyundul, lemparan ke dalam. Basket: passing, dribbling, shooting, pivot, rebound. Voli: servis, passing bawah/atas, smash, block."],
+["Jelaskan pengertian lima komponen kebugaran jasmani: kekuatan, kelincahan, kecepatan, kelenturan, dan keseimbangan!","Kekuatan: kemampuan otot menerima beban. Kelincahan: mengubah arah dengan cepat tanpa kehilangan keseimbangan. Kecepatan: melakukan gerak/menempuh jarak dalam waktu singkat. Kelenturan: keleluasaan gerak persendian. Keseimbangan: mempertahankan posisi tubuh saat diam atau bergerak."],
+["Jelaskan tahapan/cara melakukan renang gaya bebas dan gaya dada secara runtut!","Gaya bebas: badan telungkup sejajar air, kaki naik-turun bergantian, lengan mengayuh bergantian, bernapas dengan menoleh ke samping. Gaya dada: badan telungkup, lengan membuka ke samping lalu ditarik ke dada dan diluruskan, kaki ditekuk lalu menendang ke luar dan dirapatkan, bernapas saat kepala terangkat."]
+];
+let passwords=JSON.parse(localStorage.getItem("pjokPasswords")||"null")||defaultPasswords;
+let currentUser="";
+function login(){let v=document.getElementById("pw").value.trim();let found=passwords.find(x=>x.toLowerCase()===v.toLowerCase());if(!found){document.getElementById("loginMsg").textContent="Password tidak dikenali.";return}currentUser=found;document.getElementById("login").classList.add("hidden");if(found.toLowerCase()==="fikri"){document.getElementById("admin").classList.remove("hidden");renderPw()}document.getElementById("quiz").classList.remove("hidden");}
+function logout(){location.reload()}
+function renderPw(){document.getElementById("pwList").textContent=passwords.join(", ")}
+function addPassword(){let v=document.getElementById("newpw").value.trim();if(!v){return}if(passwords.some(x=>x.toLowerCase()===v.toLowerCase())){document.getElementById("adminMsg").textContent="Password sudah ada.";return}passwords.push(v);localStorage.setItem("pjokPasswords",JSON.stringify(passwords));document.getElementById("newpw").value="";document.getElementById("adminMsg").textContent="Password berhasil ditambahkan di browser ini.";renderPw()}
+function render(){let q=document.getElementById("questions");q.innerHTML=questions.map((x,i)=>`<div class="q"><strong>${i+1}. ${x[0]}</strong>${x[1].map((o,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}" onchange="updateProgress()"> ${"ABCDE"[j]}. ${o}</label>`).join("")}</div>`).join("");document.getElementById("essays").innerHTML=essays.map((x,i)=>`<div class="q"><strong>${i+1}. ${x[0]}</strong><textarea id="e${i}" rows="4" placeholder="Tulis jawabanmu di sini..."></textarea></div>`).join("")}
+function updateProgress(){let n=questions.filter((_,i)=>document.querySelector(`input[name=q${i}]:checked`)).length;document.getElementById("progress").textContent=n+"/35 terjawab"}
+function submitQuiz(){let score=0,unanswered=[];questions.forEach((q,i)=>{let a=document.querySelector(`input[name=q${i}]:checked`);if(!a)unanswered.push(i+1);else if(+a.value===q[2])score++});let pct=Math.round(score/35*100);document.getElementById("result").innerHTML=`<p>Peserta: <b>${currentUser}</b></p><p>Nilai pilihan ganda: <b>${score}/35 (${pct})</b></p><p class="muted">Soal belum dijawab: ${unanswered.length?unanswered.join(", "):"Tidak ada"}</p>`;document.getElementById("review").innerHTML="<h3>Kunci jawaban pilihan ganda</h3>"+questions.map((q,i)=>`<div class="answer">${i+1}. ${"ABCDE"[q[2]]} — ${q[1][q[2]]}</div>`).join("")+"<h3>Pedoman jawaban uraian</h3>"+essays.map((e,i)=>`<div class="answer"><b>${i+1}.</b> ${e[1]}</div>`).join("");window.scrollTo({top:document.getElementById("result").offsetTop,behavior:"smooth"})}
+function resetQuiz(){document.querySelectorAll('input[type=radio]').forEach(x=>x.checked=false);document.querySelectorAll('textarea').forEach(x=>x.value="");document.getElementById("result").innerHTML="";document.getElementById("review").innerHTML="";updateProgress()}
+render();
+</script>
+<script>
+document.addEventListener('click',function(e){
+  const b=e.target.closest('button'); if(!b)return;
+  const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height);
+  const span=document.createElement('span');span.className='ripple';
+  span.style.width=span.style.height=s+'px';
+  span.style.left=(e.clientX-r.left-s/2)+'px';
+  span.style.top=(e.clientY-r.top-s/2)+'px';
+  b.appendChild(span);setTimeout(()=>span.remove(),600);
+});
+</script>
+
+</body></html>
