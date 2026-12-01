@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matematika Practice Room</title>
+<style>
+:root{--y:#ffd84d;--w:#fff9df}*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--w);font-family:Arial,sans-serif;background:radial-gradient(circle at 15% 8%,#6c581b66,transparent 30rem),radial-gradient(circle at 90% 85%,#7d6a2360,transparent 25rem),linear-gradient(135deg,#090a08,#211e10 55%,#080907)}
+.wrap{width:min(850px,92%);margin:auto;padding:35px 0 60px}.hero{text-align:center;padding:25px 10px 30px}.tag{display:inline-block;border:1px solid #ffe58a88;border-radius:40px;padding:9px 16px;color:#ffeb9b;letter-spacing:2px;font-size:12px;box-shadow:0 0 18px #ffdb5940}
+h1{font-size:clamp(34px,7vw,62px);line-height:1.02;margin:20px 0 12px;text-shadow:0 0 12px #ffe47a99,0 0 34px #ffd84d55}.hero p{color:#d8d0ae;line-height:1.6}.line{width:130px;height:2px;margin:22px auto;background:linear-gradient(90deg,transparent,var(--y),white,var(--y),transparent);box-shadow:0 0 16px var(--y);animation:pulse 2s infinite}
+.panel{padding:clamp(18px,4vw,32px);border:1px solid #ffeb9b44;border-radius:24px;background:#ffffff0b;backdrop-filter:blur(14px);box-shadow:0 20px 65px #0008,inset 0 1px #ffffff18;animation:up .6s ease}
+.bar{display:flex;justify-content:space-between;color:#e7dfbd;font-size:14px;margin-bottom:14px}.progress{height:7px;background:#ffffff20;border-radius:9px;overflow:hidden;margin-bottom:25px}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffc928,#fff5b8);box-shadow:0 0 14px var(--y);transition:.35s}
+.num{color:var(--y);font-size:12px;font-weight:bold;letter-spacing:2px}.question{font-size:clamp(18px,3vw,24px);line-height:1.5;margin:12px 0 22px}
+.options{display:grid;gap:12px}.opt{width:100%;text-align:left;color:#fff9df;background:#ffffff09;border:1px solid #ffeb9b38;border-radius:15px;padding:15px;font-size:16px;cursor:pointer;transition:.2s}.opt:hover{transform:translateY(-2px);border-color:var(--y);box-shadow:0 0 20px #ffda4a2b}.opt.sel{background:#ffd84d20;border-color:var(--y);box-shadow:0 0 22px #ffda4a35}.letter{display:inline-grid;place-items:center;width:29px;height:29px;margin-right:10px;border-radius:9px;background:linear-gradient(135deg,#fff3ae,#ffca2a);color:#211900;font-weight:900}
+.actions{display:flex;justify-content:space-between;gap:12px;margin-top:24px;flex-wrap:wrap}.btn{position:relative;overflow:hidden;border:0;border-radius:40px;padding:14px 22px;font-weight:900;color:#211900;background:linear-gradient(110deg,#ffca28,#fff6c5 50%,#ffd84d);box-shadow:0 0 13px #ffdc65aa,0 0 30px #ffdc6544;cursor:pointer;transition:.2s}.btn:before{content:"";position:absolute;top:-80%;left:-45%;width:25%;height:260%;background:#ffffffa8;transform:rotate(25deg);animation:shine 3s infinite}.btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 0 20px #ffe27c,0 0 42px #ffd84d66}.btn:active{transform:scale(.97)}.btn.alt{background:#ffffff0d;color:#fff0b0;border:1px solid #ffeb9b55;box-shadow:none}.btn.alt:before{display:none}.btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.result{display:none;text-align:center}.result.show{display:block}.score{font-size:clamp(50px,12vw,85px);font-weight:900;color:#fff0a5;text-shadow:0 0 24px #ffdc68}.small{color:#bdb596;font-size:13px;line-height:1.6}.reviewitem{text-align:left;padding:14px 0;border-bottom:1px solid #ffffff20;line-height:1.6}
+@keyframes shine{0%{left:-45%}55%,100%{left:140%}}@keyframes pulse{50%{opacity:.55;filter:brightness(1.5)}}@keyframes up{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:520px){.actions .btn{flex:1}.wrap{padding-top:15px}}
+
+.login-screen{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 50% 35%,#6d581e66,transparent 25rem),linear-gradient(135deg,#070806f5,#1b190ff5);backdrop-filter:blur(18px)}
+.login-card{width:min(420px,100%);padding:clamp(24px,6vw,38px);border:1px solid #ffeb9b66;border-radius:25px;background:linear-gradient(145deg,#ffffff12,#ffd84d09);box-shadow:0 0 25px #ffda4a22,0 25px 80px #000b;text-align:center;animation:up .6s ease}
+.login-card h2{font-size:27px;margin:17px 0 8px;color:#fff4bd;text-shadow:0 0 15px #ffdc68aa}
+.login-card p{color:#d4cba7;font-size:14px;line-height:1.6;margin-bottom:22px}
+.password-input{width:100%;padding:16px 18px;border-radius:14px;border:1px solid #ffeb9b66;background:#080907a8;color:#fff9df;font-size:17px;outline:none;text-align:center;letter-spacing:2px;transition:.2s}
+.password-input:focus{border-color:#ffe47a;box-shadow:0 0 0 3px #ffd84d20,0 0 22px #ffd84d30}
+.password-input::placeholder{color:#918866;letter-spacing:1px}
+.login-btn{width:100%;margin-top:15px}
+.login-error{min-height:22px;margin-top:12px;color:#ffb9a9;font-size:13px}
+.login-lock{font-size:38px;filter:drop-shadow(0 0 12px #ffda4a99)}
+
+</style></head><body>
+
+<div class="login-screen" id="loginScreen">
+  <form class="login-card" id="loginForm">
+    <div class="login-lock">✦</div>
+    <div class="tag">PRIVATE ACCESS</div>
+    <h2>Masuk ke Practice Room</h2>
+    <p>Masukkan password untuk membuka latihan Matematika Kelas XI.</p>
+    <input class="password-input" id="passwordInput" type="password" placeholder="Masukkan password" autocomplete="off" required>
+    <button class="btn login-btn" type="submit">LOGIN →</button>
+    <div class="login-error" id="loginError" aria-live="polite"></div>
+  </form>
+</div>
+<main class="wrap">
+<header class="hero"><div class="tag">✦ LATIHAN UJIAN • KELAS XI</div><h1>MATEMATIKA<br>PRACTICE ROOM</h1><div class="line"></div><p>Latihan PAS berdasarkan kisi-kisi yang kamu kirim.<br>Jawab semua soal dan lihat hasil belajarmu di akhir.</p></header>
+<section class="panel"><div id="quiz"><div class="bar"><span id="counter"></span><span id="done"></span></div><div class="progress"><span id="fill"></span></div><div class="num" id="num"></div><div class="question" id="question"></div><div class="options" id="options"></div><div class="actions"><button class="btn alt" id="prev">← Sebelumnya</button><button class="btn" id="next">Selanjutnya →</button></div></div>
+<div class="result" id="result"><div class="tag">✦ SELESAI</div><h2>HASIL LATIHAN</h2><div class="score" id="score"></div><p id="message"></p><button class="btn" id="showReview">Lihat pembahasan</button> <button class="btn alt" id="restart">Ulangi</button><div id="review"></div></div></section><p class="small" style="text-align:center;margin-top:20px">Semangat belajar ✦</p></main>
+<script>
+const qs=[{"q": "Matriks yang hanya memiliki satu baris disebut matriks ....", "o": ["Baris", "Kolom", "Persegi", "Identitas"], "a": 0, "e": "Matriks baris memiliki tepat satu baris."}, {"q": "Diketahui matriks A berordo 2 × 3. Ordo matriks A adalah ....", "o": ["3 × 2", "2 × 3", "2 × 2", "3 × 3"], "a": 1, "e": "Ordo ditulis berdasarkan baris, kemudian kolom."}, {"q": "Jika A = [[2, 4], [3, 5]], hasil A + A adalah ....", "o": ["[[4, 8], [6, 10]]", "[[2, 8], [3, 10]]", "[[4, 4], [6, 5]]", "[[0, 0], [0, 0]]"], "a": 0, "e": "Jumlahkan setiap elemen dengan elemen yang posisinya sama."}, {"q": "Diketahui A = [[3, 7], [2, 5]]. Nilai elemen a₂₁ adalah ....", "o": ["3", "7", "2", "5"], "a": 2, "e": "a₂₁ berarti baris kedua kolom pertama, yaitu 2."}, {"q": "Jika A = [[1, 2], [3, 4]], transpose A adalah ....", "o": ["[[1, 3], [2, 4]]", "[[4, 3], [2, 1]]", "[[1, 2], [4, 3]]", "[[2, 1], [3, 4]]"], "a": 0, "e": "Transpose menukar posisi baris menjadi kolom."}, {"q": "Diketahui A = [[1, 2], [3, 4]] dan B = [[2, 0], [1, 3]]. Hasil AB adalah ....", "o": ["[[4, 6], [10, 12]]", "[[3, 2], [4, 7]]", "[[2, 0], [3, 12]]", "[[4, 2], [10, 7]]"], "a": 0, "e": "Kalikan baris matriks pertama dengan kolom matriks kedua."}, {"q": "Jika A = [[2, 1], [0, 3]], ordo transpose A adalah ....", "o": ["1 × 2", "2 × 2", "3 × 2", "2 × 3"], "a": 1, "e": "Matriks persegi tetap berordo sama setelah ditranspose."}, {"q": "Diketahui [[x, 2], [3, 4]] = [[5, 2], [3, 4]]. Nilai x adalah ....", "o": ["2", "3", "4", "5"], "a": 3, "e": "Elemen yang bersesuaian harus sama."}, {"q": "Diketahui [[p, 2], [3, q]] = [[4, 2], [3, 7]]. Nilai p + q adalah ....", "o": ["9", "10", "11", "12"], "a": 2, "e": "Tentukan p dan q dari elemen yang bersesuaian."}, {"q": "Matriks yang memiliki jumlah baris sama dengan jumlah kolom disebut matriks ....", "o": ["Persegi", "Baris", "Kolom", "Nol"], "a": 0, "e": "Perhatikan kesamaan banyak baris dan kolom."}, {"q": "Diketahui A = [[2, 5], [4, 6]]. Nilai elemen a₂₂ adalah ....", "o": ["2", "5", "4", "6"], "a": 3, "e": "a₂₂ berada pada baris kedua kolom kedua."}, {"q": "Diketahui A = [[1, 2], [3, 4]], B = [[2, 1], [1, 2]], dan C = [[1, 1], [2, 2]]. Hasil (A + C) − B adalah ....", "o": ["[[0, 2], [4, 4]]", "[[2, 3], [5, 6]]", "[[3, 3], [4, 4]]", "[[1, 1], [2, 2]]"], "a": 0, "e": "Kerjakan penjumlahan dalam kurung terlebih dahulu."}, {"q": "Diketahui [[x, 3], [2, y]] = [[6, 3], [2, 8]]. Nilai x − y adalah ....", "o": ["−2", "2", "14", "−14"], "a": 0, "e": "Cari nilai x dan y, lalu hitung selisihnya."}, {"q": "Diketahui A = [[1, 2], [0, 1]] dan B = [[2, 1], [3, 2]]. Apakah A = 2B?", "o": ["Ya, semua elemen sama", "Tidak, elemen tidak sama", "Ya, hanya baris pertama", "Ya, hanya kolom kedua"], "a": 1, "e": "Kalikan B dengan 2 lalu bandingkan dengan A."}, {"q": "Diketahui 2x + 6 = 16. Nilai x adalah ....", "o": ["3", "4", "5", "6"], "a": 2, "e": "Pindahkan konstanta, lalu bagi dengan koefisien x."}, {"q": "Diketahui A = [[1, 2], [0, 1]] dan B = [[2, 0], [1, 3]]. Hasil A + B − B adalah ....", "o": ["[[2, 2], [1, 4]]", "[[1, 2], [0, 1]]", "[[3, 2], [1, 4]]", "[[0, 0], [0, 0]]"], "a": 1, "e": "B dikurangi B menghasilkan matriks nol."}, {"q": "Diketahui Y = [[1, 2], [3, 4]] dan Z = [[2, 1], [0, 3]]. Hasil Y + Z adalah ....", "o": ["[[3, 3], [3, 7]]", "[[2, 2], [3, 12]]", "[[1, 1], [3, 1]]", "[[3, 2], [3, 6]]"], "a": 0, "e": "Jumlahkan elemen yang memiliki posisi sama."}, {"q": "Diketahui M = [[2, 3], [4, 5]]. Hasil m₁₁ + m₂₃ adalah ....", "o": ["2", "3", "5", "Tidak dapat ditentukan"], "a": 3, "e": "M hanya memiliki dua kolom, sehingga m₂₃ tidak tersedia."}, {"q": "Hari pertama toko mengirim [[10, 8], [6, 5]] paket dan hari kedua [[4, 3], [2, 1]]. Selisih pengiriman adalah ....", "o": ["[[6, 5], [4, 4]]", "[[14, 11], [8, 6]]", "[[6, 6], [4, 3]]", "[[4, 3], [2, 1]]"], "a": 0, "e": "Kurangkan elemen seposisi antara hari pertama dan kedua."}, {"q": "P = {1, 2, 3} dan Q = {2, 4, 6}. Setiap anggota P dipasangkan dengan hasil dua kalinya di Q. Aturan relasinya adalah ....", "o": ["Dikali dua", "Ditambah dua", "Dikuadratkan", "Dikurangi dua"], "a": 0, "e": "Setiap anggota P dipasangkan dengan dua kali nilainya."}];let idx=0,ans=Array(qs.length).fill(null);
+const el=id=>document.getElementById(id);
+function draw(){let q=qs[idx];el('counter').textContent=`Soal ${idx+1} dari ${qs.length}`;el('done').textContent=`Terjawab ${ans.filter(x=>x!==null).length}/${qs.length}`;el('fill').style.width=(ans.filter(x=>x!==null).length/qs.length*100)+'%';el('num').textContent='PERTANYAAN '+String(idx+1).padStart(2,'0');el('question').textContent=q.q;el('options').innerHTML='';q.o.forEach((v,i)=>{let b=document.createElement('button');b.className='opt'+(ans[idx]===i?' sel':'');b.innerHTML=`<span class="letter">${'ABCD'[i]}</span>${v}`;b.onclick=()=>{ans[idx]=i;draw()};el('options').appendChild(b)});el('prev').disabled=idx===0;el('next').textContent=idx===qs.length-1?'Selesai ✓':'Selanjutnya →';el('next').disabled=ans[idx]===null}
+el('prev').onclick=()=>{idx--;draw()};el('next').onclick=()=>{if(idx<qs.length-1){idx++;draw()}else finish()};
+function finish(){if(ans.some(x=>x===null)){alert('Masih ada soal yang belum dijawab!');return}let score=ans.reduce((s,a,i)=>s+(a===qs[i].a?1:0),0);el('quiz').style.display='none';el('result').classList.add('show');el('score').textContent=score+'/'+qs.length;let p=Math.round(score/qs.length*100);el('message').textContent=`Nilai kamu ${p}. `+(p>=85?'Keren! Pertahankan hasil belajarmu.':p>=70?'Bagus! Pelajari lagi beberapa bagian.':'Tetap semangat. Baca pembahasan lalu coba ulangi latihan.') }
+el('showReview').onclick=()=>{el('review').innerHTML='';qs.forEach((q,i)=>{let d=document.createElement('div');d.className='reviewitem';d.innerHTML=`<b style="color:#ffe58a">${i+1}. ${q.q}</b><br><span style="color:${ans[i]===q.a?'#baffc2':'#ffb9a9'}">${ans[i]===q.a?'Benar':'Belum tepat'} • Jawaban: ${'ABCD'[q.a]}. ${q.o[q.a]}</span><br><span style="color:#d6d0b7">${q.e}</span>`;el('review').appendChild(d)});el('showReview').style.display='none'};
+el('restart').onclick=()=>{idx=0;ans=Array(qs.length).fill(null);el('quiz').style.display='block';el('result').classList.remove('show');el('review').innerHTML='';el('showReview').style.display='inline-block';draw()};draw();
+
+const allowedPasswords = ["Arka","Adit","Fikri","Rakha","Eka","Gustiar","Fadly","Fani","Ridho"];
+document.getElementById("loginForm").addEventListener("submit", function(event){
+  event.preventDefault();
+  const entered = document.getElementById("passwordInput").value;
+  if (allowedPasswords.includes(entered)) {
+    document.getElementById("loginScreen").style.display = "none";
+  } else {
+    document.getElementById("loginError").textContent = "Password salah. Coba lagi.";
+    document.getElementById("passwordInput").value = "";
+    document.getElementById("passwordInput").focus();
+  }
+});
+
+</script></body></html>
